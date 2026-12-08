@@ -6,13 +6,16 @@ import {
   IsOptional,
   IsString,
   IsNumber,
+  IsInt,
   MaxLength,
+  Max,
   Min,
   IsArray,
   ValidateNested,
   IsObject,
   IsIn,
   ValidateIf,
+  ValidateBy,
 } from "class-validator";
 
 export class DesktopConfigWallpaperDto {
@@ -95,18 +98,64 @@ export class DesktopConfigPersonalizationDto {
   wallpaper: DesktopConfigWallpaperDto;
 }
 
-export class DesktopConfigListItemDto {
-  @ApiProperty({ description: "列表项唯一ID", example: "page_1" })
-  @IsString()
-  @IsNotEmpty()
+export class DesktopGridPositionDto {
+  @ApiProperty({ minimum: 0 })
+  @IsInt()
+  @Min(0)
+  @Max(Number.MAX_SAFE_INTEGER)
   @Expose()
-  id: string;
+  row: number;
+
+  @ApiProperty({ minimum: 0 })
+  @IsInt()
+  @Min(0)
+  @Max(Number.MAX_SAFE_INTEGER)
+  @Expose()
+  col: number;
+}
+
+const IsDesktopItemId = () => ValidateBy({
+  name: "isDesktopItemId",
+  validator: {
+    validate: (value: unknown) =>
+      (typeof value === "string" && value.length > 0) || Number.isSafeInteger(value),
+    defaultMessage: () => "桌面项目 ID 必须是非空字符串或整数",
+  },
+});
+
+export class DesktopConfigListItemDto {
+  @ApiProperty({ description: "列表项唯一 ID", example: "page_1", oneOf: [{ type: "string" }, { type: "integer" }] })
+  @IsDesktopItemId()
+  @Expose()
+  id: string | number;
 
   @ApiProperty({ description: "列表项类型", example: "page" })
   @IsString()
   @IsNotEmpty()
   @Expose()
   type: string;
+
+  @ApiPropertyOptional({ description: "图标左上角的网格坐标", type: DesktopGridPositionDto })
+  @ValidateIf((_, value) => value !== undefined)
+  @IsObject()
+  @ValidateNested()
+  @Type(() => DesktopGridPositionDto)
+  @Expose()
+  position?: DesktopGridPositionDto;
+
+  @ApiPropertyOptional({ description: "自动重排前的网格坐标", type: DesktopGridPositionDto })
+  @ValidateIf((_, value) => value !== undefined)
+  @IsObject()
+  @ValidateNested()
+  @Type(() => DesktopGridPositionDto)
+  @Expose()
+  preferredPosition?: DesktopGridPositionDto;
+
+  @ApiPropertyOptional({ description: "自动分页所属的手动页 ID", oneOf: [{ type: "string" }, { type: "integer" }] })
+  @ValidateIf((_, value) => value !== undefined)
+  @IsDesktopItemId()
+  @Expose()
+  overflowOf?: string | number;
 
   @ApiPropertyOptional({
     description: "桌面项数据类型",

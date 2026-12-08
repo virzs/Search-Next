@@ -20,9 +20,12 @@ export type DesktopConfigPersonalization = {
 };
 
 export type DesktopConfigListItem = {
-  id: string;
+  id: string | number;
   type: string;
   dataType?: string;
+  position?: { row: number; col: number };
+  preferredPosition?: { row: number; col: number };
+  overflowOf?: string | number;
   config?: Record<string, any>;
   data?: Record<string, any>;
   children?: DesktopConfigListItem[];
