@@ -4,7 +4,6 @@ import type {
   DesktopAppSource,
   DesktopAppSourceConfigSnapshot,
   DesktopItemData,
-  DesktopPage,
   DesktopSortItem,
   DesktopTypeConfigMap,
 } from "./types";
@@ -38,9 +37,10 @@ const collectAppItems = (
 
 export const buildDesktopTypeConfigMap = (
   apps: DesktopAppSource[] = [],
-  pages: DesktopPage[] = [],
+  pages: Array<{ children: DesktopSortItem[] }> = [],
 ): DesktopTypeConfigMap => {
   const map: DesktopTypeConfigMap = {};
+  for (const page of pages) collectAppItems(page.children, map);
   for (const app of apps) {
     const appId = getAppId(app);
     if (!appId) continue;
@@ -66,6 +66,5 @@ export const buildDesktopTypeConfigMap = (
       allowResize: (sizeConfigs?.length ?? 0) > 1,
     };
   }
-  for (const page of pages) collectAppItems(page.children, map);
   return map;
 };

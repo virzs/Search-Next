@@ -1,0 +1,37 @@
+.sn-phone-orientation:modal {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 1.5rem;
+  display: grid;
+  place-items: center;
+  background: var(--sn-surface-strong, Canvas);
+  color: var(--sn-text, CanvasText);
+  font:
+    600 1.125rem/1.5 system-ui,
+    sans-serif;
+  text-align: center;
+}
+
+.sn-phone-orientation p {
+  margin: 0;
+}
+
+.sn-phone-orientation p::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 2.875rem;
+  margin: 0 auto 1rem;
+  border: 2px solid currentColor;
+  border-radius: 0.45rem;
+  background: linear-gradient(currentColor, currentColor) center bottom
+    0.25rem / 0.625rem 2px no-repeat;
+}

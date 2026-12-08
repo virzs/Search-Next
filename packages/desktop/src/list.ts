@@ -1,3 +1,5 @@
+import { restoreDesktopItems } from "./layout";
+import { buildDesktopTypeConfigMap } from "./type-config";
 import type {
   DesktopItemData,
   DesktopPage,
@@ -63,6 +65,7 @@ const completeDesktopItemsDataType = (
 
 export const toDesktopPages = (
   list: DesktopRootItem[] | null | undefined,
+  columns: number,
 ): DesktopPage[] => {
   const pages = (Array.isArray(list) ? list : [])
     .filter((root) => root.type === "page")
@@ -73,7 +76,12 @@ export const toDesktopPages = (
       children: completeDesktopItemsDataType(root.children),
     }));
 
-  return pages.length ? pages : createEmptyDesktopPages();
+  if (!pages.length) return createEmptyDesktopPages();
+  const sizes = buildDesktopTypeConfigMap([], pages);
+  return pages.map(page => ({
+    ...page,
+    children: restoreDesktopItems(page.children, columns, sizes),
+  }));
 };
 
 export const extractDockItems = (
@@ -88,10 +96,12 @@ export const extractDockItems = (
 export const toDesktopRoots = (
   pages: DesktopPage[],
   dockItems: DesktopSortItem[] = [],
+  originalRoots: DesktopRootItem[] = [],
 ): DesktopRootItem[] => {
   const normalizedPages = pages.length ? pages : createEmptyDesktopPages();
   return [
     {
+      ...originalRoots.find((root) => root.type === "dock" && root.id === "dock"),
       id: "dock",
       type: "dock",
       children: completeDesktopItemsDataType(dockItems),
@@ -102,22 +112,6 @@ export const toDesktopRoots = (
       type: "page",
       children: completeDesktopItemsDataType(page.children),
     })),
+    ...originalRoots.filter((root) => root.type !== "page" && !(root.type === "dock" && root.id === "dock")),
   ];
 };
-
-export const preserveDesktopPageMetadata = (
-  pages: DesktopPage[],
-  previousPages: DesktopPage[],
-): DesktopPage[] =>
-  pages.map((page, index) => {
-    const previous = previousPages[index];
-    return {
-      ...previous,
-      ...page,
-      id: previous?.id ?? page.id ?? `page-${index + 1}`,
-      type: page.type ?? previous?.type ?? "page",
-      config: page.config ?? previous?.config,
-      data: page.data ?? previous?.data,
-      children: page.children ?? [],
-    };
-  });

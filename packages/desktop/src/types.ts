@@ -1,3 +1,5 @@
+import type { DndPageItem, DndSortItem, GridPosition } from "zs_library";
+
 export type AppMode = "icon" | "full" | "settings" | "appIcon";
 
 export type AppIcon = { type: "image"; src?: string } | { type: "custom" };
@@ -64,29 +66,22 @@ export interface DesktopItemData {
   url?: string;
 }
 
-export interface DesktopSortItem<D = DesktopItemData> {
-  id: string | number;
-  type: "app" | "group" | string;
-  dataType?: string;
-  config?: {
-    sizeId?: string;
-    sourceId?: string;
-  };
-  data?: D & { name: string; icon?: string };
-  children?: DesktopSortItem<D>[];
+// 已保存的老桌面、程序坞和文件夹内的图标都可能没有坐标。
+export interface DesktopSortItem<D = DesktopItemData> extends DndSortItem<D> {
+  position?: GridPosition;
+  preferredPosition?: GridPosition;
 }
 
-export interface DesktopPage<D = DesktopItemData> {
-  id: string | number;
-  type?: "page" | string;
+export interface DesktopPage<D = DesktopItemData> extends DndPageItem<D> {
+  type?: string;
   config?: Record<string, unknown>;
   data?: Record<string, unknown>;
-  children: DesktopSortItem<D>[];
 }
 
 export interface DesktopRootItem<D = DesktopItemData> {
   id: string | number;
   type: "page" | "dock" | string;
+  overflowOf?: string | number;
   config?: Record<string, unknown>;
   data?: Record<string, unknown>;
   children?: DesktopSortItem<D>[];
