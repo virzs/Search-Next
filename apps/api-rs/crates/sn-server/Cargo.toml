@@ -1,0 +1,65 @@
+[package]
+name = "sn-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+sea-orm.workspace = true
+oauth2 = { version = "5", default-features = false }
+jsonwebtoken = { workspace = true }
+anyhow.workspace = true
+axum = { workspace = true, features = ["multipart"] }
+chrono.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+utoipa = { workspace = true, features = ["decimal_float"] }
+utoipa-swagger-ui.workspace = true
+uuid.workspace = true
+validator.workspace = true
+sn-core = { path = "../sn-core" }
+sn-cache = { path = "../sn-cache" }
+sn-storage = { path = "../sn-storage" }
+mime_guess = "2"
+mime = "0.3"
+http-body-util = "0.1"
+tokio-util = { version = "0.7", features = ["io","rt"] }
+http-range-header = "0.4"
+httpdate = "1"
+sn-db = { path = "../sn-db" }
+
+serde_json = { workspace = true, features = ["arbitrary_precision"] }
+sqlx = { workspace = true, features = ["rust_decimal"] }
+utoipa-axum = "0.2"
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1-rustls-tls", "rustls-native-certs"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+rand = "0.8"
+sha2 = "0.10"
+bigdecimal = "0.4"
+hex = "0.4"
+async-stream = "0.3"
+futures-util = "0.3"
+
+zip = { version = "3", default-features = false, features = ["deflate"] }
+roxmltree = "0.20"
+scraper = { version = "0.24", default-features = false }
+tempfile = "3"
+percent-encoding = "2"
+
+aes-gcm = "0.10"
+base64 = "0.22"
+hmac = "0.12"
+subtle = "2"
+rust_decimal = { version = "1", features = ["serde-float","serde-arbitrary-precision"] }
+tokio-stream = "0.1"
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png","jpeg","webp"] }
+reqwest = { version = "0.12", default-features = false, features = ["multipart"] }
+deadpool-redis.workspace = true
+bcrypt.workspace = true
+rsa = "0.9"
+ring = "0.17"

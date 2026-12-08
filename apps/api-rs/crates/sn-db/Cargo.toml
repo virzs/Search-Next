@@ -1,0 +1,21 @@
+[package]
+name = "sn-db"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+sea-orm.workspace = true
+sea-query-binder = { version = "0.7", features = ["sqlx-postgres", "postgres-array", "with-chrono", "with-json", "with-uuid", "with-rust_decimal"] }
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+
+utoipa.workspace = true
+sn-core = { path = "../sn-core" }
+uuid.workspace = true
+
+[dev-dependencies]
+url = "2"

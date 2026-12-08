@@ -1,0 +1,29 @@
+[package]
+name = "sn-storage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+infer = { version = "0.19", default-features = false }
+sha2 = "0.10"
+hex = "0.4"
+bytes = "1"
+cap-std = "3"
+cap-fs-ext = "3"
+image = { version = "0.25", default-features = false, features = ["png","jpeg","webp","gif","bmp","tiff","ico"] }
+kamadak-exif = "0.6"
+webp-rust = { version = "0.3.2", default-features = false }
+rusty-s3 = { version = "0.8", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls","stream"] }
+serde.workspace = true
+thiserror = "2"
+tokio.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+mime = "0.3"
+mime_guess = "2"
+percent-encoding = "2"
+
+[dev-dependencies]
+tempfile = "3"

@@ -32,3 +32,6 @@ apps/api/assets/
 *.env
 .sisyphus
 AGENTS.md
+/apps/api-rs/target
+/apps/api-rs/assets/
+

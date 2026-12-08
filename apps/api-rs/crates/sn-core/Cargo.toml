@@ -1,0 +1,23 @@
+[package]
+name = "sn-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+url = "2"
+rust_decimal = "1"
+anyhow.workspace = true
+argon2.workspace = true
+axum.workspace = true
+bcrypt.workspace = true
+dotenvy.workspace = true
+jsonwebtoken.workspace = true
+rand_core.workspace = true
+serde.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+utoipa.workspace = true
+uuid.workspace = true
+sqlx.workspace = true
